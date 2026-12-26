@@ -1,0 +1,22 @@
+bp-tools[current="figsmith"] {
+  --ink: var(--primary);
+  --mute: var(--muted);
+  --hover-bg: var(--hover);
+  --edge: var(--rim);
+  --elev: var(--panel);
+}
+.bp-medical { flex: 1; overflow-y: auto; padding: 16px 18px; }
+.bp-medical [role="alert"] { color: var(--red); }
+.bp-materials { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+.bp-materials button { display: flex; flex-direction: column; gap: 4px; padding: 8px; height: auto; min-width: 0; border: 1px solid var(--line); border-radius: 8px; color: var(--text); }
+.bp-materials button:hover { background: var(--hover); }
+.bp-materials button[aria-pressed="true"] { border-color: var(--accent); background: var(--hover); }
+.bp-materials span { width: 100%; }
+.bp-materials small { color: var(--muted); }
+.bp-materials img { width: 100%; height: 108px; object-fit: contain; background-color: #fff; border-radius: 4px; }
+.bp-material-footer { border-top: 1px solid var(--line); padding: 12px 18px; }
+.bp-material-footer details { max-height: 140px; overflow: auto; margin-bottom: 12px; overflow-wrap: anywhere; user-select: text; }
+.bp-material-footer summary { cursor: pointer; }
+.bp-material-footer p { color: var(--muted); white-space: pre-line; }
+.bp-material-footer div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bp-material-footer div > :last-child { margin-left: auto; }

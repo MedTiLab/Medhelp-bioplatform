@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "typeRoots": ["../../vendor/packages/figsmith/node_modules/@types", "../../vendor/packages/figsmith/node_modules"],
+    "rootDirs": ["../../reference/figsmith/apps/web/src", "../../vendor"],
+    "paths": {
+      "@figsmith/web/*": ["../../reference/figsmith/apps/web/src/*"],
+      "*": ["../../vendor/packages/figsmith/node_modules/@types/*", "../../vendor/packages/figsmith/node_modules/*"]
+    }
+  },
+  "include": ["."]
+}

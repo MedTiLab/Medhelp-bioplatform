@@ -1,0 +1,49 @@
+{
+  "name": "medhelp-bioplatform",
+  "description": "Medhelp-bioplatform research tools and local MCP service",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "start": "node app/mcp/server.mjs",
+    "dev": "node app/dev.mjs",
+    "prepare:sources": "npm run check:sources && python3 scripts/deps.py",
+    "build": "npm run app:build",
+    "check:sources": "python3 scripts/unpack.py --check",
+    "check:deps": "python3 scripts/deps.py --check",
+    "check": "npm run check:sources && npm run check:deps && npm test && npm run app:types && node scripts/audit-app.mjs && node --test app/desktop/server.test.mjs",
+    "app": "node app/build.mjs --serve",
+    "app:preview": "node app/build.mjs --preview",
+    "app:check": "node scripts/check-tool.mjs",
+    "app:check:pi": "node tests/pi-settings.browser.mjs && node tests/pi-pages.browser.mjs && node tests/pi-actions.browser.mjs && node tests/retired.browser.mjs",
+    "app:workflows": "node tests/pi-workflow.mjs",
+    "app:check:mcp": "node tests/mcp.browser.mjs && BP_WORKFLOW=mcp node tests/pi-workflow.mjs",
+    "app:check:coverage": "BP_PI_SCOPE=1 node tests/mcp-all.browser.mjs",
+    "app:check:direct": "npm run app:check:coverage && node tests/mcp-files.browser.mjs && node tests/background-count.browser.mjs && node tests/figure-direct.browser.mjs && node tests/stats-direct.browser.mjs && node tests/assistant-direct.browser.mjs && node tests/assistant-offline.browser.mjs && node tests/chat-mcp.browser.mjs && node tests/conversations.browser.mjs && node tests/page-context.browser.mjs && node tests/open-example.browser.mjs && node tests/sketch-operations.browser.mjs",
+    "app:types": "bash scripts/check-types.sh",
+    "app:build": "node app/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "config": "node app/mcp/config.mjs",
+    "app:desktop": "node app/desktop/build.mjs",
+    "app:production": "BP_WEB_ROOT=dist/app node app/desktop/server.mjs",
+    "pages:build": "node app/pages/build.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "esbuild": "0.27.4",
+    "sharp": "0.34.5",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@babel/generator": "7.29.20",
+    "@babel/parser": "7.29.20",
+    "@babel/traverse": "7.29.20",
+    "@babel/types": "7.29.20",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

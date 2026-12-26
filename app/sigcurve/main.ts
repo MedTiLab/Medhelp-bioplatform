@@ -1,0 +1,1 @@
+import '@sigcurve/web/main';

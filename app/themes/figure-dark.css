@@ -1,0 +1,38 @@
+/* The actual gel and blot artwork is drawn to canvas or SVG by the source tools. */
+html[data-bp-theme=dark] {
+  color-scheme:dark;
+  --bg:var(--bp-canvas);--panel:var(--bp-surface);--surface:var(--bp-hover);
+  --stage-grid-bg:var(--bp-canvas);--fig-well:var(--bp-canvas);
+  --line:var(--bp-line);--line-2:var(--bp-line);--line-strong:var(--bp-muted);
+  --text:var(--bp-text);--muted:var(--bp-muted);--faint:var(--bp-muted);
+  --accent:#3975cf;--accent-dk:#265ba5;--accent-bg:color-mix(in srgb,var(--bp-accent) 14%,var(--bp-surface));
+  --accent-line:var(--bp-accent);--ok:#80d6a8;--ok-bg:#16392e;--warn:#f3c483;--warn-bg:#3d301e;--danger:#fe9098;
+}
+body :is(.pane-col,#editorBox,#figureBox,#figCol,#rawCol) {background-color:var(--bg);background-image:none}
+body #stage {background-color:var(--line)}
+body #dropHint {background-color:color-mix(in srgb,var(--panel) 60%,transparent);border-color:var(--line-strong);color:var(--muted)}
+body :is(.col-head,.figure-toolbar,.fe-card,.update-notice,.menu,.popover,.dlg-body,.sheet,.tool,.legend,.float-ed,.figure-tools,.marker-small-pop,.feedback-body,.support-author,.community-choice,.export-thanks,.figure-text-fields,.figure-names,.box-inset-card,.lane-fix,.splice-box,.expo,.expo-item,.pf-item,.coach) {
+  background:var(--panel);border-color:var(--line);color:var(--text)
+}
+body :is(.btn:not(.primary),input[type=text],input[type=number],input[type=email],select:not(#dpiTop),textarea,.seg,.seg button.on,.item .tag,.item .tag.man,.hint code,.lead code,.fed-bar,.marker-size-grid button,.box-reset-btn) {
+  background-color:var(--surface);border-color:var(--line);color:var(--text)
+}
+body :is(.btn:not(.primary),.menu button,.menu label,.item,.sheet-item):hover {background:var(--surface);color:var(--text)}
+body :is(.preset-card,.preset-card.is-new,.suggest,.mk-notice,.pf-item.is-warn) {background:var(--accent-bg);color:var(--text);border-color:var(--accent-line)}
+body :is(.preset-card,.update-notice,.fe-card) :is(strong,b,h2,h3,h4,p,li,small) {color:var(--text)}
+body :is(.preset-card,.update-notice,.fe-card) a {color:var(--bp-accent)}
+body .btn.primary {background:#3166b9;color:white}
+body .btn.primary:hover {background:#28569f}
+body .btn.danger {color:var(--danger)}
+body:not(.gallery-mode) #rawCol > .col-head,
+body:not(.gallery-mode) #rawCol > #levelBar,
+body :is(.step-next,.step-next.active,.levelbar,#levelBar,.group-guide,.blot-card,.blot-card.view,.blot-card.active,.gallery-image-scroll,.coach.panel-coach) {
+  background:var(--panel);color:var(--text);border-color:var(--line)
+}
+body :is(.step-next,.group-guide,.coach.panel-coach,.levelbar,.blot-card) :is(p,span,b,strong,label,.setmk) {color:var(--text)}
+body :is(.link,.step-toggle,.foot-link,.x.visibility,.coach-go,.update-tag,.seg button.on,.fe-steps li.cur b),
+body:not(.gallery-mode) #rawCol > .col-head .raw-drag-seg button.on,
+body :is(.update-notice,.preset-card,.seg,.step-next) a {color:var(--bp-accent)}
+body .fe-steps li:not(.done,.cur)::before {background-color:var(--surface);color:var(--muted)}
+body #panel :is(.step-next,.step-next.active),body #rawCol #levelBar {background:var(--panel)}
+body #panel .btn.ghost:hover,body #quantPanel .btn.ghost:hover,body .col-head .btn.ghost:hover {background-color:var(--surface)}

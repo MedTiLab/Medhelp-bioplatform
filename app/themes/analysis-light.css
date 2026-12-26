@@ -1,0 +1,15 @@
+/* Some native controls assume a dark background in both colour schemes. */
+body [data-testid="toolbar"] {
+  background-color:var(--bp-rail)!important;
+  color:var(--bp-text);
+}
+body [data-testid="toolbar"] :is([data-menubar-trigger],[data-testid="theme-mode-button"]) {
+  color:var(--bp-text);
+}
+body [data-testid="toolbar"] [data-menubar-trigger]:is(:disabled,.Mui-disabled,[aria-disabled=true]) {
+  color:var(--bp-muted);
+}
+body [data-testid="toolbar"] [data-menubar-trigger]:is(:hover,[aria-expanded=true]) {
+  background:var(--bp-hover);
+  color:var(--bp-accent);
+}

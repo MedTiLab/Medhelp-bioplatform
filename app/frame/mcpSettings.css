@@ -1,0 +1,15 @@
+.bp-settings .mcp-servers { margin-top:18px; padding-top:14px; border-top:1px solid var(--line); overflow-wrap:anywhere }
+.mcp-servers .mcp-heading { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.mcp-servers .mcp-heading h3 { margin:0 }
+.mcp-servers .mcp-heading span { flex:none; font-size:12px; color:var(--mute) }
+.mcp-servers .mcp-address { font:12px/1.5 ui-monospace,monospace; color:var(--mute); margin-top:3px }
+.mcp-servers article { border:1px solid var(--edge); border-radius:10px; margin-top:10px; padding:12px }
+.mcp-servers .mcp-buttons { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px }
+.mcp-servers .mcp-editor .mcp-buttons { justify-content:flex-end }
+.mcp-servers .mcp-editor button:last-child { border-color:transparent; color:var(--inverse); background:var(--accent) }
+.mcp-servers button.mcp-remove { color:var(--error) }
+.bp-settings .mcp-servers button { font-size:12.5px; padding:4px 9px }
+.mcp-servers ul { margin:6px 0 0; padding:0; max-height:180px; overflow:auto; list-style:none; font-size:12px }
+.mcp-servers summary { cursor:pointer; padding:5px 0; border-top:1px solid var(--line); color:var(--mute) }
+.mcp-servers code { color:var(--ink) }
+.mcp-servers pre { border-radius:6px; margin:0 0 6px; padding:8px; background:var(--hover-bg); white-space:pre-wrap }

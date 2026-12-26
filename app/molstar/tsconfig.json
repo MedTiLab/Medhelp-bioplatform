@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "typeRoots": ["../../vendor/packages/molstar/node_modules/@types", "../../vendor/packages/molstar/node_modules"],
+    "paths": {
+      "*": ["../../vendor/packages/molstar/node_modules/@types/*", "../../vendor/packages/molstar/node_modules/*"]
+    }
+  },
+  "include": ["bridge.ts"]
+}

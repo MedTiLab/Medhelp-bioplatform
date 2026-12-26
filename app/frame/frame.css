@@ -1,0 +1,132 @@
+html, body, #root { margin: 0; height: 100%; overflow: hidden; }
+.frame { display: grid; grid-template: 40px minmax(0, 1fr) / minmax(0, 1fr) auto; }
+.pages { position: relative; }
+.pages iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pages iframe[inert] { visibility: hidden; }
+.pages iframe:not([data-loaded]) { opacity:0 }
+.pages iframe[data-loaded] { transition:opacity .12s ease-out }
+@media(prefers-reduced-motion:reduce) { .pages iframe[data-loaded] { transition:none } }
+
+.ask { width: 340px; min-height: 0; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid var(--edge); background: var(--panel); color: var(--text); font: 13px/1.6 var(--font-sans); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+.ask[hidden] { display: none; }
+.ask *, .ask *::before { box-sizing: border-box; }
+.ask p, .ask h2, .ask ul { margin: 0; padding: 0; list-style: none; }
+.ask svg { flex: none; }
+.ask button, .ask input { font: inherit; color: inherit; }
+.ask button { border: 0; background: transparent; cursor: pointer; }
+.ask :is(button, input[type=radio]):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ask ::placeholder { color: var(--mute); opacity: 1; }
+
+.ask header { flex: none; height: 40px; padding: 0 8px 0 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--edge); }
+.ask .subject { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--ink); }
+.ask .icon { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border-radius: 6px; color: var(--mute); }
+.ask .icon:hover, .ask .icon[aria-expanded=true] { background: var(--hover-bg); color: var(--ink); }
+.ask .menu { position: relative; }
+.ask [role=menu] { position: absolute; z-index: 2; top: 32px; right: 0; min-width: 136px; padding: 4px; border: 1px solid var(--edge); border-radius: 8px; background: var(--elev); box-shadow: 0 8px 28px rgba(0, 0, 0, .16); }
+.ask [role=menuitem] { width: 100%; height: 30px; padding: 0 10px; border-radius: 5px; text-align: left; color: var(--ink); }
+.ask [role=menuitem]:hover { background: var(--hover-bg); }
+
+.ask .talk { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.ask .facts { display: flex; flex-direction: column; gap: 8px; }
+.ask .facts li { display: grid; grid-template-columns: 13px minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 12.5px; line-height: 1.4; }
+.ask .facts svg, .ask .facts span:last-child { color: var(--mute); }
+.ask .facts span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask .facts .warn svg, .ask .facts .warn span:last-child { color: var(--amber); }
+.ask .say { display: flex; flex-direction: column; gap: 6px; color: var(--ink); overflow-wrap: anywhere; text-wrap: pretty; transition: opacity .15s; }
+.ask .say[aria-busy=true] { opacity: .5; }
+
+.ask .card, .ask .choices { flex: none; border: 1px solid var(--edge); border-radius: 10px; background: var(--elev); overflow: hidden; }
+.ask .ask-head { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.ask .ask-head h2 { font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.ask .ask-head p { font-size: 12.5px; color: var(--mute); overflow-wrap: anywhere; }
+.ask .card label { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; padding: 9px 14px; border-top: 1px solid var(--line); cursor: pointer; }
+.ask .card label:hover, .ask .card .on { background: var(--hover-bg); }
+.ask .card input { width: 14px; height: 14px; margin: 0; accent-color: var(--accent); }
+.ask .name { font-weight: 500; color: var(--ink); }
+.ask .value { font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.ask .detail { grid-column: 2 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; font-size: 12px; color: var(--mute); }
+.ask .act { display: flex; align-items: center; justify-content: space-between; padding: 9px 10px 9px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--mute); }
+.ask .main { background: var(--accent); color: var(--inverse); font-weight: 600; }
+.ask .main:hover { filter: brightness(1.08); }
+.ask .act .main { height: 28px; padding: 0 14px; border-radius: 6px; font-size: 12.5px; }
+
+.ask .done { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.ask .done button { margin-left: auto; height: 26px; padding: 0 8px; border-radius: 6px; color: var(--mute); font-size: 12.5px; }
+.ask .done button:hover { background: var(--hover-bg); color: var(--ink); }
+.ask .turn, .ask .turn-pending { display: flex; flex-direction: column; gap: 10px; color: var(--ink); white-space: pre-line; }
+.ask .mine { align-self: flex-end; max-width: 264px; padding: 7px 12px; border-radius: 10px; background: var(--hover-bg); overflow-wrap: anywhere; }
+.ask .choices button { width: 100%; padding: 8px 14px; display: flex; justify-content: space-between; gap: 10px; text-align: left; }
+.ask .choices button + button { border-top: 1px solid var(--line); }
+.ask .choices button:hover { background: var(--hover-bg); }
+.ask .choices span:last-child { flex: none; font-size: 12px; color: var(--mute); }
+
+.ask form { flex: none; margin: 0 12px 12px; padding: 5px 5px 5px 13px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--edge); border-radius: 10px; background: var(--elev); }
+.ask form:focus-within { border-color: var(--accent); }
+.ask form input { flex: 1; min-width: 0; height: 30px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); }
+.ask form button { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border-radius: 7px; }
+.ask form button:disabled { background: transparent; color: var(--mute); cursor: default; }
+
+/* On a narrow window the panel lies over the page instead of squeezing it. */
+@media (max-width: 1240px) { .ask { position: fixed; inset: 40px 0 0 auto; max-width: 100vw; box-shadow: -8px 0 28px rgba(0, 0, 0, .14); } }
+
+.ask .mode { padding: 5px 14px; font-size: 11.5px; color: var(--mute); }
+
+html {
+  background:var(--bp-canvas); color:var(--bp-text);
+  --panel:var(--bp-canvas); --elev:var(--bp-surface); --text:var(--bp-text);
+  --ink:var(--bp-text); --mute:var(--bp-muted); --line:var(--bp-line);
+  --edge:var(--bp-line); --hover-bg:var(--bp-hover); --accent:var(--bp-accent);
+  --inverse:var(--bp-inverse); --amber:var(--bp-amber); --error:var(--bp-error);
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:var(--font-sans);
+}
+.frame { position:fixed; inset:0; background:var(--bp-canvas) }
+.frame[inert] { visibility:hidden }
+/* The same bar over every tool. Tools start below it, so nothing of theirs can move it. */
+.bp-bar {
+  grid-column:1/-1; box-sizing:border-box; display:flex; align-items:center; gap:8px; padding:0 8px; min-width:0;
+  background:var(--bp-rail); color:var(--bp-text); border-bottom:1px solid var(--bp-line); font:13px/1 var(--font-sans); -webkit-font-smoothing:antialiased;
+}
+.bp-bar button {
+  flex:none; display:flex; align-items:center; justify-content:center; gap:5px; height:28px; padding:0 8px;
+  border:0; border-radius:6px; background:none; color:var(--bp-secondary); font:500 13px/1 var(--font-sans); cursor:pointer;
+}
+.bp-bar button:hover { background:var(--bp-hover); color:var(--bp-text) }
+.bp-bar button:focus-visible { outline:2px solid var(--bp-accent); outline-offset:-1px }
+.bp-bar button[aria-pressed=true] { background:var(--bp-tint); color:var(--bp-accent) }
+.bp-bar button:disabled { opacity:.45; cursor:default }
+.bp-bar svg { width:15px; height:15px }
+.bp-bar :is(.bp-return, .bp-assistant) { width:62px; padding:0 }
+.bp-bar strong { font-weight:600; padding-left:12px; border-left:1px solid var(--bp-stroke); line-height:16px; white-space:nowrap }
+.bp-bar .bp-app { white-space:nowrap; line-height:16px; color:var(--bp-muted) }
+/* Takes whatever is free between the two ends, so its length never moves a button. */
+.bp-bar .bp-line { flex:1; min-width:0; margin:0; padding:0 16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; line-height:16px; letter-spacing:.06em; color:var(--bp-muted) }
+.bp-bar .mode-toggle { width:28px; padding:0 }
+.pages [role=alert] { position:absolute; bottom:4px; left:10px; background:var(--bp-surface); color:var(--bp-error); padding:10px; border-radius:6px; font-size:13px }
+@media (max-width:720px) { .bp-bar .bp-app { display:none } .bp-bar .bp-line { visibility:hidden } }
+.ask .mode{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 12px}
+.ask .mode button{padding:3px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ask .mode button:last-child{flex:none;color:var(--accent)}
+.ask .mode button:hover,.ask .bp-confirm button:not(.main):hover{background:var(--hover-bg)}
+.ask .turn{overflow-wrap:anywhere}
+.ask .turn small,.ask .talk [role=status]{color:var(--mute);font-size:12px}
+.ask .choices span:last-child{max-width:46%;white-space:normal}
+.ask .choices input{width:100%;padding:9px 12px;border:0;border-bottom:1px solid var(--edge);background:transparent;outline-offset:-2px}
+.ask .bp-options{max-height:min(240px,38vh);overflow:auto}
+.ask .bp-options p{padding:10px 12px;color:var(--mute)}
+.ask .bp-confirm{display:flex;justify-content:flex-end;gap:6px}
+.ask .bp-confirm button{padding:5px 12px;border-radius:6px}
+.ask button:disabled{cursor:default;opacity:.65}
+.bp-mcp-bar{padding:8px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.bp-mcp-bar p{color:var(--ink);font-size:13px;margin:4px 0 8px}
+.bp-mcp-bar span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.ask .view-info{padding:0 0 12px;color:var(--mute);font-size:12px;line-height:1.6}
+.ask .view-info summary{cursor:pointer}
+.ask .view-info p{margin:6px 0;overflow-wrap:anywhere}
+.bp-working{display:flex;align-items:center;gap:8px}
+.bp-working span{min-width:0;flex:1}
+.bp-working button{color:var(--error);background:var(--hover-bg);border-radius:6px;padding:3px 8px}
+
+.bp-home-confirm{position:fixed;z-index:1000;inset:auto 18px 18px auto;box-sizing:border-box;max-width:min(340px,94vw);padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel,Canvas);box-shadow:0 6px 28px #0002}
+.bp-home-confirm .bp-confirm{display:flex;justify-content:flex-end;gap:8px}
+.bp-home-confirm button{cursor:pointer;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--elev,Canvas);color:var(--ink,CanvasText)}

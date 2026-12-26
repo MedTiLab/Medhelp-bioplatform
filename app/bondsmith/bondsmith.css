@@ -1,0 +1,13 @@
+.titlebar bp-tools {
+  --elev: var(--bg-elevated);
+  --ink: var(--ink-primary);
+  --mute: var(--ink-muted);
+  --line: var(--border-subtle);
+  --edge: var(--border-strong);
+  --hover-bg: var(--bg-hover);
+  --accent: var(--accent-ink);
+  --radius: 6px;
+  font-family: var(--font-ui);
+}
+.titlebar-left:has(bp-tools) { min-width: max-content; }
+.titlebar-left:has(bp-tools) .study-breadcrumb { flex-basis: 0; flex-grow: 1; }

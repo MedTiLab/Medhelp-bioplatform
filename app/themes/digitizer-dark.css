@@ -1,0 +1,38 @@
+html[data-bp-theme=dark] {
+  color-scheme:dark;
+  --ink:var(--bp-text);--muted:var(--bp-muted);--line:var(--bp-line);
+  --panel:var(--bp-surface);--canvas:var(--bp-canvas);
+  --blue:#3c79d3;--blue-dark:#245ba8;--teal:#59d4cc;
+}
+body,body #pdf-import-home {background:var(--bp-canvas);color:var(--ink)}
+body #pdf-import-home section {background:var(--panel);border-color:var(--bp-accent);color:var(--ink)}
+body #pdf-import-home :is(h1,h2,strong,p) {color:var(--ink)}
+body #pdf-import-home :is(small,.hint) {color:var(--muted)}
+body #pdf-import-home :is(a,button:not(.button-primary)) {color:var(--bp-accent)}
+body :is(.control-panel,.panel-section,.panel-section.panel-collapsible.is-collapsed,.axis-card,.data-panel,.canvas-toolbar,.pdf-toolbar,.pdf-workspace,.pdf-review,.experimental-import-options,.rotation-panel,.trace-option-details,.trace-assist-tools,.geometry-diagnosis,.color-suggestions,.guide-help,.series-item,.calibration-quality,.calibration-refine,.pdf-magnifier-data,.status,.data-table,thead,th) {
+  background-color:var(--panel);border-color:var(--line);color:var(--ink)
+}
+body :is(.control-panel,.data-panel,.panel-section,.pdf-toolbar,.canvas-toolbar,.series-item) :is(h1,h2,h3,h4,b,strong,label,summary,legend) {color:var(--ink)}
+body :is(.control-panel,.data-panel,.pdf-toolbar,.canvas-toolbar,.panel-section) :is(p,small,.hint) {color:var(--muted)}
+body :is(input:not([type=color],[type=checkbox],[type=radio],[type=range]),textarea,select,.button-secondary,.button-ghost,.pick-button,.series-actions button,.calibration-reference-actions button,.calibration-refine-controls button,.rotation-number-field,.step-number) {
+  background-color:var(--bp-hover);color:var(--ink);border-color:var(--line)
+}
+body :is(.button-secondary,.button-ghost,.pick-button):hover,body .pick-button.active {background-color:var(--blue-dark);color:#fff}
+body .button-primary {background-color:#3069c4;color:white}
+body .button-primary:hover {background-color:var(--blue-dark)}
+body :is(.viewport,.workspace,.canvas-wrap,.canvas-container) {background-color:var(--bp-canvas)}
+body :is(.workspace-toolbar,.workspace-footer,.data-point-window,.magnifier-window,.pdf-magnifier,.history-control,.pdf-workspace button,.controls button:not(.button-primary)) {
+  background:var(--panel);border-color:var(--line);color:var(--ink)
+}
+body .inspector-stack {background-color:var(--bp-canvas);border-color:var(--line)}
+body :is(.workspace-toolbar,.workspace-footer,.data-point-window,.magnifier-window,.pdf-magnifier) :is(h1,h2,h3,p,span:not([class*="legend-"]),b,strong,small,.workspace-meta,.workspace-title,.legend-item,.magnifier-heading,.data-point-heading,.cursor-readout) {
+  color:var(--ink)
+}
+body :is(.workspace-toolbar,.workspace-footer) button,
+body .data-point-columns,body #clear-all-points {
+  background-color:var(--bp-hover);border-color:var(--line);color:var(--ink)
+}
+body :is(.workspace-toolbar,.workspace-footer) button:hover,
+body .pdf-toolbar button:hover {background-color:var(--blue-dark);color:#fff}
+body .pdf-toolbar button:disabled {color:var(--muted)}
+body :is(.workspace-toolbar,.inspector-stack) :is(small,p,.meta-label,.history-label) {color:var(--muted)}

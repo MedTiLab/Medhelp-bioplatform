@@ -1,0 +1,1 @@
+import '@pstash/web/main';

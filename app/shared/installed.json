@@ -1,0 +1,15 @@
+{
+  "sigcurve": "sigcurve",
+  "flowcyto": "flowcyto",
+  "pixelogy": "pixelogy",
+  "figsmith": "figsmith",
+  "bondsmith": "bondsmith",
+  "scidigitizer": "scidigitizer",
+  "cytocount": "cytocount",
+  "molstar": "vendor/packages/molstar",
+  "gelfigure": "gelfigure",
+  "blotfigure": "blotfigure",
+  "cytoscape": "cytoscape",
+  "biosketcher": "biosketcher",
+  "pstash": "pstash"
+}

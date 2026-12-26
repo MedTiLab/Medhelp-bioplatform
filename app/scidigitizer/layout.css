@@ -1,0 +1,24 @@
+/* Match the existing navy title bar, including its lighter secondary text. */
+.topbar bp-tools {
+  --ink: white; --mute: #d8e5ef; --edge: #ffffff38; --elev: var(--navy);
+  --line: #ffffff24; --hover-bg: #ffffff17; --accent: #82dfed; --radius: 7px;
+}
+/* With the assistant beside it the image workspace can be narrower than the
+   original 1180px minimum. Keep all three columns and let the canvas refit. */
+@media (max-width: 1179px) {
+  body { min-width: 0; }
+  .topbar { padding-inline: 14px; }
+  .brand-block, .topbar-actions { gap: 7px; }
+  .app-shell { grid-template-columns: 304px minmax(0, 1fr) 238px; }
+  .workspace { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  .workspace-toolbar, .workspace-footer { padding: 7px 10px; gap: 6px 10px; flex-wrap: wrap; }
+  .workspace-toolbar-actions { flex: 1 1 auto; flex-wrap: wrap; justify-content: space-between; }
+  .workspace-toolbar strong { overflow-wrap: anywhere; }
+  .zoom-control input { width: 68px; }
+}
+@media (max-width: 1040px) {
+  .brand-subline { flex-direction: column; align-items: start; gap: 0; }
+  .brand-divider { display: none; }
+  .privacy-pill { padding-inline: 6px; }
+  .topbar-actions { flex-wrap: wrap; justify-content: end; }
+}

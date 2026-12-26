@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工具图集 · Medhelp-bioplatform</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#172f32;background:#f4f7f5;--teal:#02695b;--line:#d9e4e0;--cols:3;--gap:18px}
+body{max-width:1780px;margin:0 auto;padding:clamp(16px,5vw,86px)}
+header,footer,.top,.actions,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.top{justify-content:space-between}
+header{padding-bottom:20px;border-bottom:1px solid var(--line)}
+header strong{font-size:17px;letter-spacing:-.4px}
+header span,footer,p{color:#4a6162;font-size:14px;line-height:1.65}
+h1{font-size:clamp(28px,3.5vw,52px);font-weight:670;letter-spacing:-1px;margin:0 0 10px}
+h2{font-size:19px;margin:0;font-weight:650}
+p{margin:0}
+a{color:var(--teal);text-underline-offset:4px}
+.top{margin:clamp(28px,5vw,64px) 0 24px}
+button,.save{border:1px solid var(--line);border-radius:9px;background:white;color:var(--teal);font:inherit;font-size:14px;font-weight:550;display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:8px 15px;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button:hover:enabled,.save:hover{background:#eef8f3;border-color:#79ab9f}
+button:focus-visible,a:focus-visible{outline:3px solid #188c81;outline-offset:2px}
+nav button{font-size:21px;border-radius:50%;height:42px;width:42px;padding:0}
+nav output{font-size:14px;font-variant-numeric:tabular-nums;min-width:85px;text-align:center}
+#track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:#7ba99d transparent;scrollbar-width:thin;padding:3px 0 18px}
+article{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;scroll-snap-align:start}
+.preview{width:100%;display:block;border:0;padding:0;border-radius:0;border-bottom:1px solid var(--line);cursor:zoom-in}
+.preview:focus-visible{outline-offset:-4px}
+img{width:100%;height:auto;display:block}
+.body{padding:20px}
+.num{color:var(--teal);font-size:14px;letter-spacing:1px;margin-right:10px;font-weight:500}
+article p{margin:6px 0 18px}
+.copy{background:var(--teal);color:white;border-color:var(--teal)}
+.copy:hover:enabled{background:#034940}
+footer{margin-top:14px}
+#feedback{min-height:28px;margin-top:10px;font-size:14px;color:var(--teal);font-weight:550}
+dialog{padding:12px;border:0;border-radius:15px;max-width:min(96vw,1440px);max-height:96dvh;color:inherit}
+dialog::backdrop{background:#0b2025bc}
+dialog img{max-height:calc(94dvh - 100px);object-fit:contain;background:#f6f8f7}
+dialog .actions{margin-top:12px}
+dialog h2{margin-right:auto;font-size:16px}
+@media(min-width:1570px){:root{--cols:4}}
+@media(max-width:990px){:root{--cols:2}}
+@media(max-width:650px){:root{--cols:1}.top{margin-bottom:12px}.body{padding:16px}header span{font-size:12px}dialog h2{width:100%}}
+@media(prefers-reduced-motion:no-preference){#track{scroll-behavior:smooth}}
+</style>
+<header><strong>Medhelp-bioplatform</strong><div class="actions"><button id="home">平台首页</button><button id="assistant">助手示例</button></div></header>
+<main>
+<div class="top">
+<div><h1>工具图集</h1><p>左右滑动浏览，点击图片放大。也可以用方向键切换。</p></div>
+<nav aria-label="切换图片"><button id="prev" aria-label="上一组">←</button><output id="count"></output><button id="next" aria-label="下一组">→</button></nav>
+</div>
+<section id="track" aria-label="工具示意图" tabindex="0"></section>
+<div role="status" id="feedback"></div>
+<footer><span>图片来自内置示例或合成内容。仅供演示。</span><a href="https://github.com/MedTiLab/Medhelp-bioplatform#上游开源仓库">查看各工具的原始仓库 ↗</a></footer>
+</main>
+<dialog aria-labelledby="caption">
+<img id="large" alt="">
+<div class="actions"><h2 id="caption"></h2><button id="copyBig" class="copy">复制图片</button><a id="saveBig" class="save">保存 PNG</a><button id="close">关闭</button></div>
+<div id="message" role="status"></div>
+</dialog>
+<script>
+const list=[
+  [
+    "figsmith",
+    "FigSmith",
+    "双面板论文组图"
+  ],
+  [
+    "biosketcher",
+    "BioSketcher",
+    "细胞结构示意图"
+  ],
+  [
+    "sigcurve",
+    "SigCurve",
+    "剂量反应曲线"
+  ],
+  [
+    "pixelogy",
+    "Pixelogy",
+    "多通道图像与强度曲线"
+  ],
+  [
+    "flowcyto",
+    "FlowCyto",
+    "流式散点图与直方图"
+  ],
+  [
+    "cytocount",
+    "CytoCount",
+    "明场计数与标注"
+  ],
+  [
+    "scidigitizer",
+    "SciDigitizer",
+    "图表曲线追踪"
+  ],
+  [
+    "gelfigure",
+    "GelFigure",
+    "凝胶泳道标注"
+  ],
+  [
+    "blotfigure",
+    "BlotFigure",
+    "印迹图分组排版"
+  ],
+  [
+    "pstash",
+    "pStash",
+    "环形图谱"
+  ],
+  [
+    "bondsmith",
+    "BondSmith",
+    "化学结构图"
+  ],
+  [
+    "molstar",
+    "Mol*",
+    "三维结构与夹角"
+  ],
+  [
+    "cytoscape",
+    "Cytoscape Web",
+    "网络布局与节点选择"
+  ]
+];
+const select=s=>document.querySelector(s);
+const track=select('#track'), modal=select('dialog');
+let current=0;
+const images = null;
+const imageSource=id=>images?.[id] ?? 'gallery/'+id+'.png';
+const all=[...list,['home','Medhelp-bioplatform','平台首页'],['assistant','AI 助手','修改细胞结构图的标签']];
+select('#home').onclick=()=>show(list.length);
+select('#assistant').onclick=()=>show(list.length+1);
+function show(i){
+  current=(i+all.length)%all.length;
+  const [id,name,title]=all[current];
+  select('#message').textContent='';
+  select('#saveBig').href=imageSource(id);
+  select('#saveBig').download=id+'.png';
+  select('#copyBig').onclick=()=>copyImage(select('#large'),name,select('#message'));
+  select('#large').src=imageSource(id);
+  select('#large').alt=select('#caption').textContent=name+' · '+title;
+  if(!modal.open)modal.showModal();
+}
+async function copyImage(img,name,feedback=select("#feedback")){
+  feedback.textContent='';
+  try{
+    await img.decode();
+    if(img.src.startsWith('data:')){
+      const blob=fetch(img.src).then(r=>r.blob());
+      await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+      feedback.textContent='已复制 '+name+' 原图。';
+      return;
+    }
+    const canvas=document.createElement('canvas');
+    canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    canvas.getContext('2d').drawImage(img,0,0);
+    const blob=new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(), 'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+    feedback.textContent='已复制 '+name+' 原图。';
+  }catch{
+    feedback.textContent='浏览器限制了自动复制。请右键或长按图片，选择复制图像。';
+  }
+}
+if(!images && location.protocol==='file:'){
+  select('#feedback').textContent='当前可右键复制或保存。要使用一键复制，请在仓库运行 node scripts/gallery.mjs，打开 .cache/gallery.html。';
+}
+list.forEach(([id,name,title],i)=>{
+  const card=document.createElement('article');
+  card.innerHTML='<button class="preview"><img width="1440" height="900"></button><div class="body"><h2><span class="num"></span></h2><p></p><div class="actions"><button class="copy">复制图片</button><a class="save">保存 PNG</a></div></div>';
+  const img=card.querySelector('img'), save=card.querySelector('a');
+  img.src=save.href=imageSource(id);
+  img.alt=name+' · '+title;save.download=id+'.png';
+  card.querySelector('h2').append(name);
+  card.querySelector('.num').textContent=String(i+1).padStart(2,'0');
+  card.querySelector('p').textContent=title;
+  card.querySelector('.preview').onclick=()=>show(i);
+  card.querySelector('.copy').onclick=()=>copyImage(img,name);
+  track.append(card);
+});
+function state(){
+ const step=track.children[1].offsetLeft-track.children[0].offsetLeft;
+ const cols=Number(getComputedStyle(track).getPropertyValue('--cols'));
+ const start=Math.round(track.scrollLeft/step);
+ return {start,cols,step};
+}
+function refresh(){
+ const {start,cols}=state();
+ select('#prev').disabled=start<=0;select('#next').disabled=start+cols>=list.length;
+ select('#count').textContent=(start+1)+'–'+Math.min(start+cols,list.length)+' / '+list.length;
+}
+function move(n){
+ const {start,step}=state();
+ track.scrollTo({left:Math.max(0,Math.min(list.length-1,start+n))*step});
+}
+select('#prev').onclick=()=>move(-state().cols);
+select('#next').onclick=()=>move(state().cols);
+select('#close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+modal.onclose=()=>track.children[current]?.scrollIntoView({block:'nearest',inline:'nearest'});
+track.addEventListener('scroll',refresh,{passive:true});
+window.addEventListener('resize',refresh);
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();const n=e.key==='ArrowLeft'?-1:1;
+   if(modal.open)show(current+n);else move(n);
+ }
+});
+refresh();
+</script>
+</html>

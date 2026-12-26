@@ -1,0 +1,28 @@
+/* Header controls only. No color overrides on image pixels, plate labels, SVGs or PDF content. */
+html[data-bp-theme=light] body header.topbar {
+  background:var(--bp-surface);
+  color:var(--bp-text);
+  box-shadow:inset 0 -1px var(--bp-line)
+}
+header.topbar :is(.chip,.icon-btn,.cache-status,.text-btn,.btn.ghost,#dpiTop,.language-switcher,.privacy-pill,.experimental-mode-switch) {
+  background:var(--bp-rail);
+  color:var(--bp-secondary);
+  border-color:var(--bp-line)
+}
+header.topbar :is(.chip,.icon-btn,.cache-status,.text-btn,.btn.ghost,#dpiTop):not(:disabled):hover {
+  color:var(--bp-text);background:var(--bp-hover)
+}
+header.topbar .cache-status.error {color:var(--bp-error)}
+header.topbar .divider,header.topbar .brand-divider {background:var(--bp-stroke)}
+header.topbar :is(.brand-block h1,.brand-copy h1,.chip span:last-child) {color:var(--bp-text)}
+header.topbar :is(.brand-subline,.creator-credit,.creator-credit span,.language-switcher-icon,.community-label,.privacy-pill) {color:var(--bp-secondary)}
+header.topbar :is(.language-switcher,.experimental-mode-switch) button {color:var(--bp-secondary)}
+header.topbar :is(.language-switcher,.experimental-mode-switch) button:hover {color:var(--bp-text);background:var(--bp-hover)}
+header.topbar :is(.language-switcher button.active,.experimental-mode-switch button[aria-pressed=true]) {color:var(--bp-accent);background:var(--bp-tint)}
+header.topbar .privacy-dot {background:#23865f}
+header.topbar .tool-nav.step-capsule {color:var(--bp-text);background:var(--bp-rail);border-color:var(--bp-line)}
+header.topbar .tool-nav.step-capsule button:not(.on,.active,.act) {color:var(--bp-secondary)}
+header.topbar .step-capsule .st-btn:not(.on) .st-n {color:var(--bp-muted)}
+header.topbar .step-capsule .st-btn.done .st-n {color:#23865f}
+header.topbar .step-capsule .st-div {background:var(--bp-stroke)}
+header.topbar #dpiTop {appearance:auto;padding-right:5px}

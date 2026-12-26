@@ -1,0 +1,11 @@
+/* The switcher reads the other tools' colour names. In Pixelogy --ink is the text on a light button. */
+.brand .bp-tools { --ink: var(--text); --mute: var(--muted); --edge: var(--rim); --hover-bg: var(--hover); --font-sans: inherit; }
+.brand:has(.bp-tools) { width: auto; }
+
+/* With the assistant beside it, a 1280 px window leaves the page 940 px, and its tool row needs 990. */
+.app > *, .workspace > *, .ribbon { min-width: 0; }
+.ribbon { overflow-x: auto; scrollbar-width: none; }
+.ribbon > * { flex-shrink: 0; }
+@media (max-width: 1000px) {
+  .ribbon .mode-switch button { font-size: 0; gap: 0; }
+}

@@ -1,0 +1,111 @@
+{
+  "SigCurve": {
+    "folder": "sigcurve",
+    "repo": "jameshyojaelee/SigCurve",
+    "commit": "0f4dab03dbdf8ae96a03c2816023259be958ae47",
+    "archiveSha256": "6848b02c164463407fe0cf9675922f9bd1f0929d0d6b0932aff71db26fc7380d",
+    "tree": "7b2a3aaae3615acdf973b0bd560cc320316e6931869a3528af4a7ef1424dda67",
+    "version": "0.3.2",
+    "license": "MIT",
+    "deps": "."
+  },
+  "FigSmith": {
+    "folder": "figsmith",
+    "repo": "jameshyojaelee/FigSmith",
+    "commit": "ba76044ea7c29ef0e4e9853cde22fe1faf2756e2",
+    "archiveSha256": "a918d1d8218e8d8007b1ba85739c08447e5c69ad7f457d99d5059aeebd03ce56",
+    "tree": "5e8b97e23980968252b09a9b3368faf1ab9dc0a6b3226bc0469267231479f449",
+    "version": "0.2.1",
+    "license": "MIT",
+    "deps": "."
+  },
+  "Pixelogy": {
+    "folder": "pixelogy",
+    "repo": "jameshyojaelee/Pixelogy",
+    "commit": "1888ad49a346f1ef4cba34f918044bb54cb1f034",
+    "archiveSha256": "19ad73a1dabe70c5f8b7a1dd427b3410648c89127708a3270a768dca2fac0fa4",
+    "tree": "e64b367f352633be8d9a382aa29ac5b5fd033646f2be6a6d595fb9f6e14fb557",
+    "version": "0.2.0",
+    "license": "MIT",
+    "deps": "."
+  },
+  "FlowCyto": {
+    "folder": "flowcyto",
+    "repo": "jameshyojaelee/FlowCyto",
+    "commit": "41c1af5e0e631990e9c509af15fcd6ef92ff6576",
+    "archiveSha256": "43980144747b2b4bbc64c9111f264fc2d3ca8d1b99371ad14197242367677b80",
+    "tree": "c95caf4c80a7626daa7d35b34d6cc3d2c52c272c55d102b11f79b5957c5fb5ba",
+    "version": "0.1.13",
+    "license": "MIT",
+    "deps": "."
+  },
+  "pStash": {
+    "folder": "pstash",
+    "repo": "jameshyojaelee/pStash",
+    "commit": "799189b529b2cb3503add7020b21433853e8f0b4",
+    "archiveSha256": "03750ff65ba79ca701dd0c351f14a3107d9f993e2ce0e77c17a03f10e2d3dd8e",
+    "tree": "13ed2c193cf552b2c98bb9e4eb2be63b55566be19cb48af21cab2f862e15e3ab",
+    "version": "0.2.1",
+    "license": "MIT",
+    "deps": "."
+  },
+  "BondSmith": {
+    "folder": "bondsmith",
+    "repo": "jameshyojaelee/BondSmith",
+    "commit": "734133526e547afbaa931be2563aaffbeaa64fd5",
+    "archiveSha256": "2001c7c1ace4f3c709353d4ec26ad4abd6325071bbe3856416b4e5a518d7cb38",
+    "tree": "15875b4536c992af1b0f78d04104c76f869765fa215f96e5d9c431ac80c7b65e",
+    "version": "0.4.0",
+    "license": "MIT",
+    "deps": "apps/desktop"
+  },
+  "CytoCount": {
+    "folder": "cytocount",
+    "repo": "jameshyojaelee/CytoCount",
+    "commit": "67d2057cd83bc664213ce4699915ef35d7690fce",
+    "archiveSha256": "5e59dd6fe8b20a5b9a225aaf74709f682881081868f6895f50658d89f2f16d14",
+    "tree": "786169f068412edb2d44b5d2daa6fa4b69ccc7766e4e6f1d3db5b5c574952f4d",
+    "license": "MIT"
+  },
+  "GelFigure": {
+    "folder": "gelfigure",
+    "repo": "poplarity/GelFigure",
+    "commit": "3dbd7416545cfc80dde09b07b02f879e3286362b",
+    "archiveSha256": "b7dae4424c8b0fcb47748ab15986e2adbef5a865e649b0110fa6ef40cfd78fd4",
+    "tree": "7a08302af2e9f3d3f1abe06be8e44420648147bb976c9215c1357826f98a479c",
+    "license": "MIT"
+  },
+  "BlotFigure": {
+    "folder": "blotfigure",
+    "repo": "poplarity/BlotFigure",
+    "commit": "4296a027bf9bd16953fe3314841a0a8b4049d346",
+    "archiveSha256": "f97699b8a2bd0e6639332a63e628a31e9f689a13c308578e836f0842880b0b94",
+    "tree": "c4ac1bb844a5de67341bff965c67c6184041b2f375e27253ce4cf47fe86c493f",
+    "license": "MIT"
+  },
+  "cytoscape-web": {
+    "folder": "cytoscape",
+    "repo": "cytoscape/cytoscape-web",
+    "commit": "df1e060285adcb8a0460eefba2c96d4c2b608905",
+    "archiveSha256": "04f22909b7a2f71c5b12e9d99833c1787d6d7226fe9cf63df38e38f1f707bfa2",
+    "tree": "d49a0fb87b207f911c404d3ceed38246e8ec331b18586651a4b0739d72171fd1",
+    "license": "MIT",
+    "deps": "."
+  },
+  "SciDigitizer": {
+    "folder": "scidigitizer",
+    "repo": "quchongbing/SciDigitizer",
+    "commit": "9706ff9547da340a651921ebb6bf587763342171",
+    "archiveSha256": "b3085d7f4b9feecc96f60b80442f0749ac43a272e752eae8d0dc1fff246eb40b",
+    "tree": "0600ad2582e03f57014bbcbb58fabf830831de1736eab37ae42d4601e7d10d28",
+    "license": "MIT"
+  },
+  "biosketcher": {
+    "folder": "biosketcher",
+    "repo": "stephenturner/biosketcher",
+    "commit": "5b08c97ab6eeaad75c035c25ac47b33a567dd7eb",
+    "archiveSha256": "b1ef7f2272159def15d9ab0e49f966959d2f8c6f0958b726014d9e30750f4cca",
+    "tree": "ff83455a7518e1d4619d1e8fea75f32632133a184879f9c8cf4cfe7eb0fc3381",
+    "license": "MIT"
+  }
+}

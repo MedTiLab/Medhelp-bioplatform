@@ -1,0 +1,63 @@
+import { useEffect } from 'react'
+import { useColorScheme } from '@mui/material/styles'
+import { useWorkspaceStore } from '../../data/hooks/stores/WorkspaceStore'
+import { useUndoStore } from '../../data/hooks/stores/UndoStore'
+import { useUiStateStore } from '../../data/hooks/stores/UiStateStore'
+import { useNetworkSummaryStore } from '../../data/hooks/stores/NetworkSummaryStore'
+import { useUndoStack } from '../../data/hooks/useUndoStack'
+import { useNetworkStore } from '../../data/hooks/stores/NetworkStore'
+import { useTableStore } from '../../data/hooks/stores/TableStore'
+import { useViewModelStore } from '../../data/hooks/stores/ViewModelStore'
+import { useLayoutStore } from '../../data/hooks/stores/LayoutStore'
+import { useRendererFunctionStore } from '../../data/hooks/stores/RendererFunctionStore'
+import NetworkFn from '../../models/NetworkModel'
+import { addPngCitation, addSvgCitation } from './DataMenu/ExportNetworkToImage/citationMetadata'
+import { saveAs } from 'file-saver'
+
+// Reuse the renderer registered for THIS network, including annotations and citations.
+async function exportFigure(id, name, format) {
+  const get = key => useRendererFunctionStore.getState().getFunction('cyjs', key, id)
+  if (format === 'svg') {
+    const svg = await get('exportSvg')?.(true)
+    if (!svg?.size) throw new Error('网络图还没有画好。')
+    saveAs(new Blob([addSvgCitation(await svg.text())], {type:'image/svg+xml'}), name+'.svg')
+  } else {
+    const url = await get('exportPng')?.(true, get('width')(), get('height')(), true)
+    if (!url?.startsWith('data:image/png')) throw new Error('网络图还没有画好。')
+    const bytes = Uint8Array.from(atob(url.split(',')[1]), ch=>ch.charCodeAt(0))
+    saveAs(new Blob([addPngCitation(bytes)], {type:'image/png'}), name+'.png')
+  }
+}
+
+function usePlatformToolbar(){
+  const {mode,systemMode,setMode}=useColorScheme()
+  const {undoLastEdit,redoLastEdit}=useUndoStack()
+  const id=useWorkspaceStore(state=>state.workspace.currentNetworkId)
+  const active=useUiStateStore(state=>state.ui.activeNetworkView)||id
+  const summary=useNetworkSummaryStore(state=>state.summaries[active])
+  const stack=useUndoStore(state=>state.undoRedoStacks[active])
+  const topology=useNetworkStore(state=>state.topologyVersions.get(active))
+  const view=useViewModelStore(state=>state.getViewModel(active))
+  const running=useLayoutStore(state=>state.isRunning)
+  const level=stack?.undoStack?.length || 0
+  const redo=stack?.redoStack?.length || 0
+  useEffect(()=>{
+    const graph=useNetworkStore.getState().networks.get(active)
+    const nodeName=id=>String(useTableStore.getState().tables[active]?.nodeTable?.rows.get(id)?.name ?? id)
+    const selected=view?.selectedNodes ?? []
+    const edges=view?.selectedEdges ?? []
+    const select=ids=>useViewModelStore.getState().exclusiveSelect(active,ids,[...edges])
+    window.bpCy={summary,level,redo,undoLastEdit,redoLastEdit,setMode,dark:(mode==='system'?systemMode:mode)==='dark',
+      active,topology,running,selected,edges,nodeName,positions:view?.nodeViews,ready:!!graph && !!view,
+      degrees:()=>graph.nodes.map(({id})=>({
+        id,
+        degree:NetworkFn.getIncomers(graph,id).edgeIds.length+NetworkFn.getOutgoers(graph,id).edgeIds.length
+      })),
+      select,
+      expand:()=>select([...new Set([...selected,...selected.flatMap(id=>NetworkFn.getConnectedNodes(graph,id))])]),
+      exportFigure:format=>exportFigure(active,summary.name,format)
+    }
+    window.dispatchEvent(new Event('bp-cy-state'))
+    return ()=>{delete window.bpCy}
+  },[summary,level,redo,mode,systemMode,setMode,undoLastEdit,redoLastEdit,active,topology,view,running])
+}

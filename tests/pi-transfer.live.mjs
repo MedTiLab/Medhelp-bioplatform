@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import {chromium} from '../vendor/packages/sigcurve/node_modules/playwright/index.mjs';
+// Only fixed test prompts are sent, in an empty Chrome profile.
+assert.equal(process.env.BP_PI_LIVE, '1', '真实本机模型 检查需设置 BP_PI_LIVE=1');
+const origin=process.env.BP_BASE || 'http://127.0.0.1:5281';
+assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);
+const browser=await chromium.launch({channel:'chrome'});
+try {
+  const page=await browser.newPage({viewport:{width:1440,height:930},locale:'zh-CN',serviceWorkers:'block'});
+  page.setDefaultTimeout(60000);
+  const home=page.locator('.bp-home'), dialog=page.getByRole('dialog'), ask=page.locator('.ask');
+  const button=(name,root=page)=>root.getByRole('button',{name,exact:true});
+  const input=ask.locator('form textarea'), f=page.frameLocator('iframe:not([inert])');
+  const send=async(text,id)=>{
+    await ask.locator('.say[aria-busy=false]').waitFor({state:'attached'});
+    const n=await ask.locator('.turn').count();
+    await input.fill(text);
+    await ask.locator('form button:enabled').waitFor();
+    const [response]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/__bp/pi')),input.press('Enter')]);
+    const result=await response.json();
+    console.log(text,result.id??result.kind??result.error);
+    assert.ok(response.ok(),result.error);
+    assert.equal(result.id??result.kind,id);
+    const turn=ask.locator('.turn').nth(n);
+    await turn.waitFor();
+    if(id==='read')return await turn.innerText();
+    await button('确认执行',turn).click();
+    await button('确认执行',turn).waitFor({state:'hidden'});
+  };
+  await page.goto(origin+'/?theme=light');
+  await button('设置',home).click();
+  await button('Pi 智能体',dialog).click();
+  await dialog.getByLabel('服务地址').fill(process.env.BP_PI_URL);
+  await dialog.getByLabel('模型名称').fill(process.env.BP_PI_MODEL);
+  await button('测试连接').click();
+  await dialog.getByText(/读取测试通过/).waitFor();
+  console.log(await dialog.getByRole('status').innerText());
+  if(process.env.BP_CAPTURE)await page.screenshot({path:'test-results/previews/pi-live-connected.png'});
+  await button('保存设置').click();
+  await home.locator('[data-tool=cytocount]').click();
+  await send('试用明场示例','tool:#loadDefaultDemoBtn');
+  await f.locator('#exportMenuBtn:enabled').waitFor();
+  await ask.locator('.facts').filter({hasText:'活细胞'}).waitFor();
+  const reply=await send('现在活细胞和死细胞各有多少？','read');
+  for(const id of ['#liveCount','#deadCount'])assert.ok(reply.includes(await f.locator(id).innerText()));
+  if(process.env.BP_CAPTURE)await page.screenshot({path:'test-results/previews/pi-live-count.png'});
+  page.on('dialog',d=>d.type()==='confirm'&& /汇总 CSV.*统计/.test(d.message())?d.accept():d.dismiss());
+  await send('把计数汇总 CSV 送到统计','tool:send-summary');
+  await page.waitForURL('**/?tool=sigcurve');
+  // An import widget may be visible before the tool publishes its new status.
+  await f.getByText(/_summary\.csv/).first().waitFor();
+  await ask.locator('.subject').filter({hasText:/_summary\.csv/}).waitFor();
+  await ask.locator('.chat-arrival[role=status]').filter({hasText:'导入预览'}).waitFor();
+  assert.equal(await ask.locator('.turn').count(),0);
+  assert.match(await send('当前文件是什么','read'),/_summary\.csv[\s\S]*尚未应用/);
+  if(process.env.BP_CAPTURE)await page.screenshot({path:'test-results/previews/pi-live-import.png'});
+  await send('取消导入','tool:cancel-import');
+  await ask.locator('.subject').filter({hasText:'SigCurve Publication Showcase'}).waitFor();
+  await ask.locator('.facts').filter({hasText:'Kinase Inhibitor'}).waitFor();
+  assert.match(await send('当前状态','read'),/Kinase Inhibitor/);
+  console.log('实际服务中已验证连接、真实计数回读、跨页发送、导入预览回读及取消后恢复。');
+} finally {await browser.close();}

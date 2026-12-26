@@ -1,0 +1,27 @@
+html[data-bp-theme=dark] {
+  color-scheme: dark;
+  --bg: var(--bp-canvas);
+  --panel: var(--bp-surface);
+  --line: var(--bp-line);
+  --line-strong: color-mix(in srgb,var(--bp-line) 70%,var(--bp-muted));
+  --ink: var(--bp-text);
+  --ink-2: color-mix(in srgb,var(--bp-text) 68%,var(--bp-muted));
+  --ink-3: var(--bp-muted);
+  --accent: var(--bp-accent);
+  --accent-soft: color-mix(in srgb,var(--accent) 18%,var(--panel));
+  --danger: #ff93a4;
+}
+.stage { background: var(--bg) }
+.primary { background: #245fc5 }
+.btn, .chip, .textstyle, .zoombar, .filters select, .row input[type=number],
+.row input[type=text], .row select, .ib, .seg button, .preset-grid button {
+  background-color: var(--bg);
+}
+.tool:hover, .history button:hover, .tool.active, .search input:focus,
+.panel input:focus, .btn:hover { background-color: var(--bp-hover) }
+.start-here .btn, .commands .current, #previewMode { color: var(--accent) }
+.gallery small { color: var(--ink-3) }
+.error { color: var(--danger) }
+/* Keep the icon artwork and canvas independent of UI colors. */
+.tile, .cell, .cell .lic { color: #34455c }
+.tile:hover { color: #245fc5 }

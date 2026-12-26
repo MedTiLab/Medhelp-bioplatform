@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "Bundler", "jsx": "react-jsx",
+    "strict": true, "noEmit": true, "skipLibCheck": true, "resolveJsonModule": true, "allowImportingTsExtensions": true,
+    "types": ["vite/client"],
+    "typeRoots": ["../vendor/packages/sigcurve/node_modules/@types", "../vendor/packages/sigcurve/node_modules"],
+    "paths": {
+      "@sigcurve/stat-core": ["../reference/sigcurve/packages/stat-core/src/index.ts"],
+      "@sigcurve/stat-core/schema": ["../reference/sigcurve/packages/stat-core/src/schema/index.ts"],
+      "@sigcurve/stat-core/src/*": ["../reference/sigcurve/packages/stat-core/src/*"],
+      "@sigcurve/stat-data": ["../reference/sigcurve/packages/stat-data/src/index.ts"],
+      "@sigcurve/web/*": ["../reference/sigcurve/apps/web/src/*"],
+      "*": ["../vendor/packages/sigcurve/node_modules/@types/*", "../vendor/packages/sigcurve/node_modules/*"]
+    }
+  },
+  "include": ["frame","shared","sigcurve","biosketcher/bridge.ts","cytoscape/bridge.ts"]
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "typeRoots": ["../../vendor/packages/flowcyto/node_modules/@types", "../../vendor/packages/flowcyto/node_modules"],
+    "paths": {
+      "@flowcyto/cyto-core": ["../../reference/flowcyto/packages/cyto-core/src/index.ts"],
+      "@flowcyto/cyto-data": ["../../reference/flowcyto/packages/cyto-data/src/index.ts"],
+      "@flowcyto/web/*": ["../../reference/flowcyto/apps/web/src/*"],
+      "*": ["../../vendor/packages/flowcyto/node_modules/@types/*", "../../vendor/packages/flowcyto/node_modules/*"]
+    }
+  },
+  "include": ["."]
+}

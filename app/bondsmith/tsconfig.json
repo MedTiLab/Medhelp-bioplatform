@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "typeRoots": ["../../vendor/packages/bondsmith/node_modules/@types", "../../vendor/packages/bondsmith/node_modules"],
+    "paths": {
+      "@bondsmith/web/*": ["../../reference/bondsmith/apps/desktop/src/*"],
+      "*": ["../../vendor/packages/bondsmith/node_modules/@types/*", "../../vendor/packages/bondsmith/node_modules/*"]
+    }
+  },
+  "include": [".", "../../reference/bondsmith/apps/desktop/src/vite-env.d.ts"]
+}

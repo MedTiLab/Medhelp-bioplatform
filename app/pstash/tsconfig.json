@@ -1,0 +1,34 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "typeRoots": ["../../vendor/packages/pstash/node_modules/@types", "../../vendor/packages/pstash/node_modules"],
+    "paths": {
+      "@pstash/bio-data": [
+        "../../reference/pstash/packages/bio-data/src/index.ts"
+      ],
+      "@pstash/bio-core": [
+        "../../reference/pstash/packages/bio-core/src/index.ts"
+      ],
+      "@pstash/bio-core/types": [
+        "../../reference/pstash/packages/bio-core/src/types/index.ts"
+      ],
+      "@pstash/bio-core/fixtures": [
+        "../../reference/pstash/packages/bio-core/src/fixtures/starter-plasmids.ts"
+      ],
+      "@pstash/lims-core": [
+        "../../reference/pstash/packages/lims-core/src/index.ts"
+      ],
+      "@pstash/sync-client": [
+        "../../reference/pstash/packages/sync-client/src/index.ts"
+      ],
+      "@pstash/web/*": [
+        "../../reference/pstash/apps/web/src/*"
+      ],
+      "*": ["../../vendor/packages/pstash/node_modules/@types/*", "../../vendor/packages/pstash/node_modules/*"]
+    }
+  },
+  "include": [
+    "."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "typeRoots": ["../../vendor/packages/pixelogy/node_modules/@types", "../../vendor/packages/pixelogy/node_modules"],
+    "paths": {
+      "@pixelogy/data": ["../../reference/pixelogy/packages/pixelogy-data/src/index.ts"],
+      "@pixelogy/core": ["../../reference/pixelogy/packages/pixelogy-core/src/index.ts"],
+      "@pixelogy/gpu": ["../../reference/pixelogy/packages/pixelogy-gpu/src/index.ts"],
+      "@pixelogy/web/*": ["../../reference/pixelogy/apps/web/src/*"],
+      "*": ["../../vendor/packages/pixelogy/node_modules/@types/*", "../../vendor/packages/pixelogy/node_modules/*"]
+    }
+  },
+  "include": ["."]
+}
